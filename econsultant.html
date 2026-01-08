@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Consultant | VETIFY - Premium Veterinary Consultation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        /* ===== PREMIUM VARIABLES ===== */
+        :root {
+            --primary-blue: #38bdf8;
+            --secondary-blue: #0ea5e9;
+            --accent-purple: #818cf8;
+            --accent-teal: #2dd4bf;
+            --brand-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #0ea5e9);
+            --premium-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #2dd4bf, #38bdf8);
+            --dark-text: #1e293b;
+            --text-muted: #64748b;
+            --bg-grey: #f8fafc;
+            --glass-white: rgba(255, 255, 255, 0.98);
+            --card-bg: #ffffff;
+            --border-color: rgba(0,0,0,0.08);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 8px;
+            --shadow-xl: 0 25px 60px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 15px 35px rgba(0, 0, 0, 0.08);
+            --shadow-sm: 0 8px 25px rgba(0, 0, 0, 0.05);
+            --glow-blue: 0 0 30px rgba(56, 189, 248, 0.25);
+            --transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body.dark-theme {
+            --dark-text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg-grey: #0f172a;
+            --glass-white: rgba(30, 41, 59, 0.95);
+            --card-bg: #1e293b;
+            --border-color: rgba(255,255,255,0.15);
+        }
+
+        /* ===== PREMIUM ANIMATIONS ===== */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== BASE STYLES ===== */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+            color: var(--dark-text);
+            min-height: 100vh;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Premium Background Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(129, 140, 248, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ===== PREMIUM HEADER ===== */
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 5000;
+            background: var(--glass-white);
+            backdrop-filter: blur(30px) saturate(200%);
+            -webkit-backdrop-filter: blur(30px) saturate(200%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            padding: 15px 0;
+        }
+
+        .main-header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .dark-theme .main-header.scrolled {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo-box img {
+            width: 150px;
+            height: auto;
+            transition: var(--transition);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .logo-box:hover img {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        /* ===== PREMIUM NAVBAR ===== */
+        .navbar {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .navbar a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--brand-gradient);
+            background-size: 200% 200%;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .navbar a.active,
+        .navbar a:hover {
+            color: white !important;
+            box-shadow: 0 8px 30px rgba(56, 189, 248, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .navbar a.active::before,
+        .navbar a:hover::before {
+            opacity: 1;
+            animation: gradientMove 3s ease infinite;
+        }
+
+        /* ===== PREMIUM PROFILE DROPDOWN ===== */
+        .profile-wrapper {
+            position: relative;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+            border-radius: var(--radius-lg);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .profile-btn:hover {
+            border-color: var(--border-color);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+        }
+
+        .profile-btn:hover::before {
+            opacity: 1;
+        }
+
+        .profile-info {
+            text-align: right;
+            line-height: 1.3;
+        }
+
+        .profile-info p {
+            font-size: 14px;
+            font-weight: 900;
+            margin: 0;
+            color: var(--dark-text);
+            background: var(--brand-gradient);
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-info span {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--secondary-blue);
+            display: block;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(129,140,248,0.15));
+            color: var(--secondary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(56,189,248,0.3);
+            transition: var(--transition);
+            font-size: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--brand-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .profile-btn:hover .profile-avatar {
+            border-color: var(--secondary-blue);
+            transform: rotate(5deg) scale(1.1);
+            box-shadow: var(--glow-blue);
+        }
+
+        .profile-btn:hover .profile-avatar::before {
+            opacity: 0.1;
+        }
+
+        .profile-panel {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 15px);
+            width: 280px;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            display: none;
+            overflow: hidden;
+            z-index: 5001;
+            animation: fadeIn 0.3s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .profile-panel.show {
+            display: block;
+        }
+
+        .profile-panel-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+            background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(129,140,248,0.1));
+        }
+
+        .profile-panel-body {
+            padding: 15px;
+        }
+
+        .profile-panel-body button {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-text);
+            margin-bottom: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-panel-body button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .profile-panel-body button:hover {
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--secondary-blue);
+            transform: translateX(8px);
+            box-shadow: 0 5px 20px rgba(56, 189, 248, 0.1);
+        }
+
+        .profile-panel-body button:hover::before {
+            left: 100%;
+        }
+
+        .profile-panel-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .logout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+            border: none;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logout-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fecaca, #fca5a5);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.25);
+        }
+
+        .logout-btn:hover::before {
+            opacity: 1;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 60px auto 80px;
+            padding: 0 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* ===== PREMIUM STEPPER ===== */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 60px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                var(--secondary-blue) 0%, 
+                rgba(56, 189, 248, 0.3) 25%,
+                rgba(56, 189, 248, 0.1) 50%,
+                transparent 100%);
+            z-index: 1;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 3px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--text-muted);
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-item.active .step-circle {
+            border-color: var(--secondary-blue);
+            color: var(--secondary-blue);
+            background: white;
+            transform: scale(1.1);
+            box-shadow: var(--glow-blue);
+        }
+
+        .step-item.completed .step-circle {
+            background: var(--brand-gradient);
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+        }
+
+        .step-label {
+            font-size: 12px;
+            font-weight: 900;
+            margin-top: 15px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .step-item.active .step-label {
+            color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        /* ===== PREMIUM BOOKING CARD ===== */
+        .booking-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--brand-gradient);
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+        }
+
+        .form-side {
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.98));
+        }
+
+        .dark-theme .form-side {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(30, 41, 59, 0.98));
+        }
+
+        .summary-side {
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(129, 140, 248, 0.05));
+            border-left: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-side::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L100,0 L100,100 Z" fill="white" opacity="0.02"/></svg>');
+            pointer-events: none;
+        }
+
+        /* ===== STEP SECTIONS ===== */
+        .step-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step-section.active {
+            display: block;
+        }
+
+        .step-section h2 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: var(--brand-gradient);
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .step-section p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        /* ===== PREMIUM FORM ELEMENTS ===== */
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            border: 2px solid #e2e8f0;
+            background: var(--bg-grey);
+            color: var(--dark-text);
+            font-family: inherit;
+            font-size: 15px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* ===== PREMIUM SELECTION GRID ===== */
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card-select {
+            border: 2px solid #f1f5f9;
+            padding: 25px 15px;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--card-bg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-select::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--brand-gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .card-select:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-select.selected {
+            border-color: var(--secondary-blue);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.15);
+        }
+
+        .card-select.selected::before {
+            opacity: 0.05;
+        }
+
+        .card-select h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--dark-text);
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== PREMIUM UPLOAD BOX ===== */
+        .upload-box {
+            border: 3px dashed rgba(56, 189, 248, 0.3);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(129, 140, 248, 0.05));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-box:hover {
+            border-color: var(--secondary-blue);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .upload-box i {
+            font-size: 48px;
+            color: var(--secondary-blue);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .upload-box:hover i {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* ===== PREMIUM AGREEMENT BOX ===== */
+        .agreement-box {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(129, 140, 248, 0.05));
+            border: 1px solid var(--border-color);
+            padding: 35px;
+            border-radius: var(--radius-xl);
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agreement-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--brand-gradient);
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+        }
+
+        .agreement-box h4 {
+            color: var(--dark-text);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        /* ===== PREMIUM BUTTONS ===== */
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            flex: 1;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-next {
+            background: var(--brand-gradient);
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-next::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-next:hover::before {
+            left: 100%;
+        }
+
+        .btn-back {
+            background: var(--bg-grey);
+            color: var(--text-muted);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-back:hover {
+            background: #e2e8f0;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== PREMIUM SUMMARY ===== */
+        .summary-side h3 {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 35px;
+            background: var(--brand-gradient);
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .summary-item {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .sum-label {
+            font-size: 11px;
+            font-weight: 900;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .sum-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark-text);
+            line-height: 1.4;
+            transition: var(--transition);
+        }
+
+        #sumPhotoContainer {
+            margin-top: 15px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #summaryPreview {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        #summaryPreview:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===== MODAL STYLES ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 6000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            animation: fadeIn 0.4s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--bg-grey);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--secondary-blue);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .booking-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .summary-side {
+                border-left: none;
+                border-top: 1px solid var(--border-color);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0 20px;
+            }
+            
+            .navbar {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 20px;
+                margin: 30px auto 50px;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                gap: 30px;
+                align-items: flex-start;
+                padding: 0;
+            }
+            
+            .steps-container::before {
+                display: none;
+            }
+            
+            .step-item {
+                flex-direction: row;
+                gap: 20px;
+                width: 100%;
+            }
+            
+            .step-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+            
+            .form-side,
+            .summary-side {
+                padding: 30px;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .step-section h2 {
+                font-size: 28px;
+            }
+            
+            .upload-box {
+                padding: 25px;
+            }
+            
+            .agreement-box {
+                padding: 20px;
+            }
+            
+            .profile-info {
+                display: none;
+            }
+            
+            .profile-btn {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Premium Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <a href="home.html" class="logo-box">
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3?placeholderIfAbsent=true&apiKey=b0177bfe40b64798b751f6a2390e91ec" alt="VETIFY">
+            </a>
+            
+            <nav class="navbar">
+                <a href="homepage.html"><i class="fas fa-home"></i> Home</a>
+                <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="appointment.html"><i class="fas fa-calendar-check"></i> Appointments</a>
+                <a href="services.html" class="active"><i class="fas fa-concierge-bell"></i> Services</a>
+                <a href="about us.html"><i class="fas fa-info-circle"></i> About Us</a>
+            </nav>
+
+            <!-- Premium Profile Dropdown -->
+            <div class="profile-wrapper">
+                <button class="profile-btn" id="profile-trigger">
+                    <div class="profile-info">
+                        <p id="top-name">Mark Bryan Brade</p>
+                        <span id="top-role">Premium Client</span>
+                    </div>
+                    <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                </button>
+
+                <div class="profile-panel" id="profile-dropdown">
+                    <div class="profile-panel-header">
+                        <div class="profile-avatar large"><i class="fas fa-user"></i></div>
+                        <div>
+                            <h4 id="panel-name">Mark Bryan Brade</h4>
+                            <small id="panel-role">Premium Client</small>
+                        </div>
+                    </div>
+                    <div class="profile-panel-body">
+                        <button onclick="openGenericModal('editProfile')"><i class="fas fa-user-edit"></i> Edit Profile</button>
+                        <button onclick="openGenericModal('addPet')"><i class="fas fa-paw"></i> Add New Pet</button>
+                        <button onclick="openGenericModal('myPets')"><i class="fas fa-folder-open"></i> My Pets</button>
+                        <button onclick="openGenericModal('settings')"><i class="fas fa-cog"></i> Settings</button>
+                    </div>
+                    <div class="profile-panel-footer">
+                        <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Premium Stepper -->
+        <div class="steps-container">
+            <div class="step-item active" id="step1-nav">
+                <div class="step-circle">1</div>
+                <span class="step-label">Owner Details</span>
+            </div>
+            <div class="step-item" id="step2-nav">
+                <div class="step-circle">2</div>
+                <span class="step-label">Assessment</span>
+            </div>
+            <div class="step-item" id="step3-nav">
+                <div class="step-circle">3</div>
+                <span class="step-label">Pet History</span>
+            </div>
+            <div class="step-item" id="step4-nav">
+                <div class="step-circle">4</div>
+                <span class="step-label">Review</span>
+            </div>
+            <div class="step-item" id="step5-nav">
+                <div class="step-circle">5</div>
+                <span class="step-label">Agreement</span>
+            </div>
+        </div>
+
+        <!-- Premium Booking Card -->
+        <div class="booking-card">
+            <div class="form-side">
+                <form id="eConsultForm">
+                    <!-- Step 1: Owner Details -->
+                    <div class="step-section active" id="step1">
+                        <h2>Owner Details</h2>
+                        <p>Provide your basic information for the consultation</p>
+                        
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="ownerName" placeholder="Juan Dela Cruz" oninput="updateSummary()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="ownerEmail" placeholder="juan@example.com" oninput="updateSummary()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Pet's Name</label>
+                            <input type="text" id="petName" placeholder="Buddy" oninput="updateSummary()">
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Assessment -->
+                    <div class="step-section" id="step2">
+                        <h2>Symptom Assessment</h2>
+                        <p>Select all symptoms your pet is experiencing</p>
+                        
+                        <div class="selection-grid">
+                            <div class="card-select" onclick="toggleSymptom('Lethargy', this)">
+                                <h4><i class="fas fa-bed"></i> Lethargy</h4>
+                            </div>
+                            <div class="card-select" onclick="toggleSymptom('Vomiting', this)">
+                                <h4><i class="fas fa-stomach"></i> Vomiting</h4>
+                            </div>
+                            <div class="card-select" onclick="toggleSymptom('Itching', this)">
+                                <h4><i class="fas fa-hand-sparkles"></i> Itching</h4>
+                            </div>
+                            <div class="card-select" onclick="toggleSymptom('Diarrhea', this)">
+                                <h4><i class="fas fa-tint"></i> Diarrhea</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 30px;">
+                            <label>Additional Notes</label>
+                            <textarea id="notes" rows="4" placeholder="Describe the symptoms in detail..." oninput="updateSummary()"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: History & Photo -->
+                    <div class="step-section" id="step3">
+                        <h2>Medical History & Photo</h2>
+                        <p>Upload a photo and provide medical history for better diagnosis</p>
+                        
+                        <div class="form-group">
+                            <label>Condition Photo</label>
+                            <div class="upload-box" onclick="document.getElementById('photoInput').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p id="uploadText" style="font-size: 14px; color: var(--text-muted); margin: 10px 0;">Click to upload photo of symptoms</p>
+                                <small style="color: var(--text-muted);">Maximum file size: 5MB</small>
+                                <input type="file" id="photoInput" hidden accept="image/*" onchange="handleFile(this)">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Medical History</label>
+                            <textarea id="history" rows="5" placeholder="Previous surgeries, allergies, medications..." oninput="updateSummary()"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Review -->
+                    <div class="step-section" id="step4">
+                        <h2>Final Review</h2>
+                        <p>Please review all information before submission</p>
+                        
+                        <div style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08)); 
+                                 padding: 30px; 
+                                 border-radius: var(--radius-lg); 
+                                 border: 2px solid var(--secondary-blue);
+                                 margin-top: 20px;">
+                            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                <i class="fas fa-check-circle" style="color: var(--success); font-size: 24px;"></i>
+                                <div>
+                                    <h4 style="margin: 0; color: var(--dark-text);">Information Complete</h4>
+                                    <p style="margin: 5px 0 0; color: var(--text-muted); font-size: 14px;">All required fields have been filled</p>
+                                </div>
+                            </div>
+                            <p style="font-size: 15px; line-height: 1.6; color: var(--dark-text);">
+                                Your consultation request is ready for submission. Please ensure all information is accurate.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Agreement -->
+                    <div class="step-section" id="step5">
+                        <h2>Service Agreement</h2>
+                        <p>Please read and accept the terms and conditions</p>
+                        
+                        <div class="agreement-box">
+                            <h4>Service & Payment Policy</h4>
+                            <p>By proceeding with this E-Consultation, you agree to the following terms:</p>
+                            <ul>
+                                <li>The consultation will be conducted virtually via secure video conferencing.</li>
+                                <li><strong>Payment Method:</strong> Payment shall be settled strictly <strong>AFTER</strong> the consultation session.</li>
+                                <li>All payments must be sent via <strong>GCash</strong> to the official account provided.</li>
+                                <li>Payment is due within 24 hours after the consultation session.</li>
+                                <li>Failure to settle payment may result in suspension of future booking privileges.</li>
+                                <li>VETIFY ensures that your medical data is kept confidential under Data Privacy Act.</li>
+                            </ul>
+                        </div>
+
+                        <div style="display: flex; align-items: flex-start; gap: 15px; padding: 20px; border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(129, 140, 248, 0.05)); border: 1px solid var(--border-color); margin-bottom: 30px;">
+                            <input type="checkbox" id="agreementCheckbox" onchange="updateSummary()" style="width: 22px; height: 22px; margin-top: 3px; accent-color: var(--secondary-blue);">
+                            <span style="font-size: 15px; color: var(--dark-text); font-weight: 600;">
+                                I have read, understood, and agree to the payment terms and conditions stated above.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="btn-container">
+                        <button type="button" class="btn btn-back" id="backBtn" style="display: none;" onclick="changeStep(-1)">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-next" id="nextBtn" onclick="changeStep(1)">
+                            Next Step <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Premium Summary Sidebar -->
+            <div class="summary-side">
+                <h3>Live Summary</h3>
+                
+                <div class="summary-item">
+                    <div class="sum-label">Owner & Pet</div>
+                    <div class="sum-value" id="sumOwnerPet">—</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="sum-label">Email Address</div>
+                    <div class="sum-value" id="sumEmail">—</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="sum-label">Symptoms Selected</div>
+                    <div class="sum-value" id="sumSymptoms">None selected</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="sum-label">Additional Notes</div>
+                    <div class="sum-value" id="sumNotes" style="font-size: 14px; line-height: 1.5;">—</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="sum-label">Medical History</div>
+                    <div class="sum-value" id="sumHistory" style="font-size: 14px; line-height: 1.5;">—</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="sum-label">Photo Uploaded</div>
+                    <div id="sumPhotoContainer" style="margin-top: 10px; display: none;">
+                        <img id="summaryPreview" src="" alt="Uploaded photo">
+                    </div>
+                    <div class="sum-value" id="sumPhotoText">No photo uploaded</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="sum-label">Agreement Status</div>
+                    <div class="sum-value" id="sumPay" style="font-weight: 900; letter-spacing: 0.5px;">Not Accepted</div>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 25px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1)); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <i class="fas fa-shield-alt" style="color: var(--secondary-blue); font-size: 24px;"></i>
+                        <div>
+                            <h4 style="margin: 0; color: var(--dark-text); font-size: 16px;">Secure Consultation</h4>
+                            <p style="margin: 5px 0 0; color: var(--text-muted); font-size: 13px;">Your data is encrypted and protected</p>
+                        </div>
+                    </div>
+                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
+                        All consultations are conducted via secure, encrypted channels. Your pet's health information is protected under our privacy policy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Premium JavaScript Code
+        let currentStep = 1;
+        let symptomsList = [];
+        let uploadedPhotoData = "";
+        
+        // Storage Logic
+        let myPets = JSON.parse(localStorage.getItem('vetify_pets')) || [{ name: "Maximus", species: "Dog", age: 5 }];
+        let userProfile = JSON.parse(localStorage.getItem('vetify_user')) || { 
+            name: "Mark Bryan Brade", 
+            role: "Premium Client",
+            email: "mark.brade@email.com",
+            phone: "+1 (555) 123-4567"
+        };
+
+        function syncData() {
+            localStorage.setItem('vetify_pets', JSON.stringify(myPets));
+            localStorage.setItem('vetify_user', JSON.stringify(userProfile));
+            document.getElementById('top-name').innerText = userProfile.name;
+            document.getElementById('panel-name').innerText = userProfile.name;
+            document.getElementById('top-role').innerText = userProfile.role;
+            document.getElementById('panel-role').innerText = userProfile.role;
+        }
+
+        // Profile Dropdown Functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            syncData();
+            
+            const trigger = document.getElementById('profile-trigger');
+            const dropdown = document.getElementById('profile-dropdown');
+            
+            trigger.addEventListener('click', (e) => { 
+                e.stopPropagation(); 
+                dropdown.classList.toggle('show'); 
+                if (dropdown.classList.contains('show')) {
+                    trigger.classList.add('active');
+                } else {
+                    trigger.classList.remove('active');
+                }
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!trigger.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.classList.remove('show');
+                    trigger.classList.remove('active');
+                }
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('.main-header');
+                window.scrollY > 50 ? header.classList.add('scrolled') : header.classList.remove('scrolled');
+            });
+            
+            // Theme initialization
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-theme');
+            }
+            
+            // Initialize with first step
+            updateSummary();
+        });
+
+        // Step Navigation
+        function changeStep(n) {
+            const sections = document.querySelectorAll('.step-section');
+            const steps = document.querySelectorAll('.step-item');
+            
+            // Validation for step 1
+            if (n === 1 && currentStep === 1) {
+                const ownerName = document.getElementById('ownerName').value.trim();
+                const ownerEmail = document.getElementById('ownerEmail').value.trim();
+                
+                if (!ownerName || !ownerEmail) {
+                    Swal.fire({
+                        title: 'Required Information',
+                        text: 'Please provide your name and email address to continue.',
+                        icon: 'warning',
+                        confirmButtonColor: '#38bdf8',
+                        confirmButtonText: 'OK',
+                        background: 'var(--card-bg)',
+                        color: 'var(--dark-text)'
+                    });
+                    return;
+                }
+                
+                // Validate email format
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(ownerEmail)) {
+                    Swal.fire({
+                        title: 'Invalid Email',
+                        text: 'Please enter a valid email address.',
+                        icon: 'error',
+                        confirmButtonColor: '#38bdf8',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+            }
+            
+            // Validation for step 5 (submission)
+            if (n === 1 && currentStep === 5) {
+                const isAgreed = document.getElementById('agreementCheckbox').checked;
+                if (!isAgreed) { 
+                    Swal.fire({
+                        title: 'Agreement Required',
+                        text: 'You must agree to the terms and conditions before submitting.',
+                        icon: 'warning',
+                        confirmButtonColor: '#38bdf8',
+                        confirmButtonText: 'OK'
+                    });
+                    return; 
+                }
+                 if (n === 1 && currentStep === 5) {
+    const isAgreed = document.getElementById('agreementCheckbox').checked;
+    if (!isAgreed) { /* alert logic here... */ return; }
+
+    // --- ITO ANG BRIDGE ---
+    // Kunin ang existing data sa Admin key ('vetAppointments')
+    let adminConsultations = JSON.parse(localStorage.getItem('vetAppointments')) || [];
+            function submitConsultation() {
+    // Kunin ang mga value mula sa form inputs
+    // Siguraduhin na ang mga ID (petSelect, serviceInput, etc.) ay tugma sa HTML mo
+    const petName = document.getElementById('petSelect').value;
+    const service = document.getElementById('serviceInput').value;
+    const doctor = document.getElementById('doctorSelect').value;
+    const date = document.getElementById('appointmentDate').value;
+
+    if (!petName || !date || !service) {
+        alert("Paki-puno lahat ng kailangang impormasyon.");
+        return;
+    }
+
+    const newAppointment = {
+        id: Date.now(), 
+        petName: petName,
+        service: service,
+        doctor: doctor,
+        date: date,
+        status: 'Pending' // Ito ang magpapa-reflect sa "Pending" tab ng dashboard
+    };
+
+    // Kunin ang records mula sa storage
+    let existingAppointments = JSON.parse(localStorage.getItem('vetify_appointments')) || [];
+    
+    // Idagdag ang bago
+    existingAppointments.push(newAppointment);
+    
+    // I-save ulit sa storage
+    localStorage.setItem('vetify_appointments', JSON.stringify(existingAppointments));
+
+    // Mag-pakita ng success message gamit ang SweetAlert o Alert
+    alert("Success! Your consultation is now pending on the dashboard.");
+    
+    // Redirect sa dashboard para makita ang resulta
+    window.location.href = 'dashboard.html'; 
+}
+    // I-format ang data para basahin ng Admin Table
+    const newRequest = {
+        pet: document.getElementById('petName').value.trim() || "Unknown Pet",
+        owner: document.getElementById('ownerName').value.trim() || "Unknown Owner",
+        email: document.getElementById('ownerEmail').value.trim(),
+        phone: userProfile.phone || "N/A",
+        date: new Date().toLocaleDateString(), // Para sa filtering ng Admin
+        status: 'New', // Default status para lumabas sa "Pending" tab ng admin
+        agreement: 'Accepted',
+        symptoms: symptomsList.join(', '),
+        notes: document.getElementById('notes').value.trim(),
+        photo: uploadedPhotoData, // Ipapasa ang image sa gallery ng Admin
+        timestamp: new Date().toISOString()
+    };
+  
+    // I-save sa key na binabasa ng Admin
+    adminConsultations.push(newRequest);
+    localStorage.setItem('vetAppointments', JSON.stringify(adminConsultations));
+
+    // Success Message
+    Swal.fire({
+        title: 'Consultation Submitted!',
+        text: 'The consultant will review your request shortly.',
+        icon: 'success',
+        confirmButtonText: 'Go to Dashboard'
+    }).then(() => {
+        window.location.href = "dashboard.html";
+    });
+    return;
+}
+                // Show success message
+                Swal.fire({
+                    title: 'Consultation Request Submitted!',
+                    html: `
+                        <div style="text-align: left;">
+                            <p style="margin-bottom: 15px;">Your e-consultation request has been successfully submitted.</p>
+                            <div style="background: #f8fafc; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                                <p style="margin: 5px 0;"><strong>Reference ID:</strong> VET-${Date.now()}</p>
+                                <p style="margin: 5px 0;"><strong>Status:</strong> <span style="color: #f59e0b; font-weight: bold;">Pending Review</span></p>
+                            </div>
+                            <p style="font-size: 14px; color: #64748b;">
+                                <i class="fas fa-info-circle"></i> 
+                                Please prepare your GCash payment for after the consultation session.
+                            </p>
+                        </div>
+                    `,
+                    icon: 'success',
+                    confirmButtonColor: '#10b981',
+                    confirmButtonText: 'Go to Dashboard'
+                }).then(() => {
+                    window.location.href = "dashboard.html";
+                });
+                
+                return;
+            }
+            
+            // Update step display
+            sections[currentStep - 1].classList.remove('active');
+            steps[currentStep - 1].classList.remove('active');
+            
+            if (n === 1) {
+                steps[currentStep - 1].classList.add('completed');
+            }
+            
+            currentStep += n;
+            
+            sections[currentStep - 1].classList.add('active');
+            steps[currentStep - 1].classList.add('active');
+            
+            // Update button visibility and text
+            document.getElementById('backBtn').style.display = currentStep === 1 ? 'none' : 'flex';
+            document.getElementById('nextBtn').innerHTML = currentStep === 5 ? 
+                'Submit Request <i class="fas fa-paper-plane"></i>' : 
+                'Next Step <i class="fas fa-arrow-right"></i>';
+        }
+
+        // Toggle symptom selection
+        function toggleSymptom(val, el) {
+            if (symptomsList.includes(val)) {
+                symptomsList = symptomsList.filter(s => s !== val);
+                el.classList.remove('selected');
+            } else {
+                symptomsList.push(val);
+                el.classList.add('selected');
+            }
+            updateSummary();
+        }
+
+        // Handle file upload
+        function handleFile(input) {
+            const preview = document.getElementById('summaryPreview');
+            const container = document.getElementById('sumPhotoContainer');
+            const text = document.getElementById('sumPhotoText');
+            const uploadLabel = document.getElementById('uploadText');
+            
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                
+                // Check file size (5MB limit)
+                if (file.size > 5 * 1024 * 1024) {
+                    Swal.fire({
+                        title: 'File Too Large',
+                        text: 'Please select an image smaller than 5MB.',
+                        icon: 'warning',
+                        confirmButtonColor: '#38bdf8',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedPhotoData = e.target.result;
+                    preview.src = e.target.result;
+                    container.style.display = "block";
+                    text.style.display = "none";
+                    uploadLabel.innerText = file.name;
+                    
+                    // Update summary
+                    updateSummary();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Update live summary
+        function updateSummary() {
+            const owner = document.getElementById('ownerName').value.trim();
+            const email = document.getElementById('ownerEmail').value.trim();
+            const pet = document.getElementById('petName').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            const history = document.getElementById('history').value.trim();
+            const isAgreed = document.getElementById('agreementCheckbox').checked;
+            
+            // Update summary fields
+            document.getElementById('sumOwnerPet').innerText = (owner || pet) ? 
+                `${owner || "—"} / ${pet || "—"}` : "—";
+            
+            document.getElementById('sumEmail').innerText = email || "—";
+            document.getElementById('sumSymptoms').innerText = symptomsList.length > 0 ? 
+                symptomsList.join(', ') : "None selected";
+            
+            document.getElementById('sumNotes').innerText = notes ? 
+                (notes.length > 50 ? notes.substring(0, 50) + "..." : notes) : "—";
+            
+            document.getElementById('sumHistory').innerText = history ? 
+                (history.length > 50 ? history.substring(0, 50) + "..." : history) : "—";
+            
+            document.getElementById('sumPhotoText').innerText = uploadedPhotoData ? 
+                "Photo uploaded ✓" : "No photo uploaded";
+            
+            document.getElementById('sumPay').innerText = isAgreed ? 
+                "Accepted ✓" : "Not Accepted";
+            document.getElementById('sumPay').style.color = isAgreed ? 
+                "#10b981" : "#ef4444";
+        }
+
+        // Modal Functions
+        const overlay = document.getElementById('modalOverlay');
+        const mBody = document.getElementById('modalBody');
+
+        function openGenericModal(type) {
+            overlay.style.display = 'flex';
+            let content = '';
+
+            if (type === 'editProfile') {
+                content = `
+                    <h2 style="margin-bottom: 10px; font-size: 24px; font-weight: 800; color: var(--dark-text);">Edit Profile</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 25px; font-size: 14px;">Update your personal information</p>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div>
+                            <label style="display: block; font-weight: 700; margin-bottom: 8px; font-size: 14px;">Full Name</label>
+                            <input type="text" id="editName" value="${userProfile.name}" placeholder="Enter your full name" style="width: 100%; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-grey); color: var(--dark-text);">
+                        </div>
+                        <div>
+                            <label style="display: block; font-weight: 700; margin-bottom: 8px; font-size: 14px;">Email Address</label>
+                            <input type="email" id="editEmail" value="${userProfile.email || ''}" placeholder="your.email@example.com" style="width: 100%; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-grey); color: var(--dark-text);">
+                        </div>
+                        <button onclick="saveProfile()" style="background: var(--brand-gradient); color: white; border: none; padding: 14px; border-radius: var(--radius-md); font-weight: 800; cursor: pointer; margin-top: 20px;">Save Changes</button>
+                    </div>
+                `;
+            } else if (type === 'addPet') {
+                content = `
+                    <h2 style="margin-bottom: 10px; font-size: 24px; font-weight: 800; color: var(--dark-text);">Add New Pet</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 25px; font-size: 14px;">Register your pet in our system</p>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <input type="text" id="pName" placeholder="Pet Name" style="padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-grey); color: var(--dark-text);">
+                        <select id="pSpec" style="padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-grey); color: var(--dark-text);">
+                            <option>Dog</option>
+                            <option>Cat</option>
+                            <option>Bird</option>
+                        </select>
+                        <button onclick="addPet()" style="background: var(--brand-gradient); color: white; border: none; padding: 14px; border-radius: var(--radius-md); font-weight: 800; cursor: pointer; margin-top: 10px;">Add Pet</button>
+                    </div>
+                `;
+            } else if (type === 'myPets') {
+                let petList = myPets.map((p, i) => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color);">
+                        <div>
+                            <h4 style="margin-bottom: 2px;">${p.name}</h4>
+                            <p style="font-size: 12px; color: var(--text-muted);">${p.species} • ${p.age} years</p>
+                        </div>
+                        <button onclick="delPet(${i})" style="background: #fee2e2; color: #991b1b; border: none; padding: 8px 12px; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer;">Delete</button>
+                    </div>`).join('');
+                
+                content = `
+                    <h2 style="margin-bottom: 10px; font-size: 24px; font-weight: 800; color: var(--dark-text);">My Pets</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 25px; font-size: 14px;">Manage your registered pets</p>
+                    <div style="margin-top:15px; max-height:300px; overflow-y:auto; padding-right: 10px;">
+                        ${petList || '<p style="text-align: center; color: var(--text-muted); padding: 40px 0;">No pets registered yet.</p>'}
+                    </div>
+                `;
+            } else if (type === 'settings') {
+                const isDark = document.body.classList.contains('dark-theme') ? 'checked' : '';
+                content = `
+                    <h2 style="margin-bottom: 20px; font-size: 24px; font-weight: 800; color: var(--dark-text);">System Settings</h2>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color);">
+                            <div>
+                                <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Dark Mode</h4>
+                                <p style="font-size: 11px; color: var(--text-muted);">Switch between light and dark themes</p>
+                            </div>
+                            <label style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                                <input type="checkbox" onchange="toggleTheme()" ${isDark} style="opacity: 0; width: 0; height: 0;">
+                                <span style="position: absolute; cursor: pointer; inset: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px;"></span>
+                                <span style="position: absolute; content: ''; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                            </label>
+                        </div>
+                        <button onclick="exportData()" style="background: var(--bg-grey); color: var(--dark-text); border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-file-export"></i> Export Data
+                        </button>
+                    </div>
+                `;
+            }
+            mBody.innerHTML = content;
+        }
+
+        function saveProfile() {
+            const name = document.getElementById('editName').value;
+            const email = document.getElementById('editEmail').value;
+            
+            if (name) {
+                userProfile.name = name;
+                userProfile.email = email;
+                syncData();
+                closeModal();
+                Swal.fire('Profile Updated', 'Your profile has been updated successfully.', 'success');
+            }
+        }
+
+        function addPet() {
+            const name = document.getElementById('pName').value;
+            const species = document.getElementById('pSpec').value;
+            
+            if (name) {
+                myPets.push({ name: name, species: species, age: 3 });
+                syncData();
+                closeModal();
+                Swal.fire('Pet Added', `${name} has been added to your profile!`, 'success');
+            }
+        }
+
+        function delPet(i) {
+            const petName = myPets[i].name;
+            Swal.fire({
+                title: 'Remove Pet?',
+                text: `Are you sure you want to remove ${petName}?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, Remove',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#991b1b',
+                cancelButtonColor: '#94a3b8'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    myPets.splice(i, 1);
+                    syncData();
+                    openGenericModal('myPets');
+                }
+            });
+        }
+
+        function closeModal() {
+            overlay.style.display = 'none';
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            localStorage.setItem('theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+        }
+
+        function exportData() {
+            Swal.fire('Coming Soon', 'Data export feature will be available soon.', 'info');
+        }
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            Swal.fire({
+                title: 'Logout?',
+                text: 'Are you sure you want to logout?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, Logout',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#991b1b',
+                cancelButtonColor: '#94a3b8'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
